@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v6
 
       - uses: Axwabo/scpsl-references-downloader@v1
+        with:
+          branch: ${{ vars.BRANCH }}
 
       - name: Build
         run: dotnet build -c Release -o Out
