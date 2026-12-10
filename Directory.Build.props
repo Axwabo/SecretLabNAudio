@@ -15,7 +15,8 @@
     <PropertyGroup>
         <Authors>Axwabo</Authors>
         <Company>Axwabo</Company>
-        <Version>2.1.2</Version>
+        <Version>2.2.0</Version>
+        <PackageVersion>2.2.0-beta.1</PackageVersion>
 
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
@@ -37,7 +38,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Assembly-CSharp" />
+        <Reference Include="Northwood.SCPSL" />
         <Reference Include="Mirror" />
         <Reference Include="UnityEngine.CoreModule" />
     </ItemGroup>

@@ -34,13 +34,13 @@ public sealed class DiscJockeyBoard : MonoBehaviour
 
     public static void SetUpStage()
     {
-        var stage = SpawnableCullingParent.Create(StagePosition, StageSize);
+        var stage = SpawnableCullingParent.Create(StagePosition, StageSize)!;
 
-        var text = TextToy.Create(VisualizerPosition, VisualizerRotation, VisualizerScale, stage.Transform);
+        var text = TextToy.Create(VisualizerPosition, VisualizerRotation, VisualizerScale, stage.Transform)!;
         text.IsStatic = true;
         var visualizer = TextVisualizer.Attach(text);
 
-        var board = PrimitiveObjectToy.Create(BoardPosition, BoardRotation, stage.Transform);
+        var board = PrimitiveObjectToy.Create(BoardPosition, BoardRotation, stage.Transform)!;
         board.IsStatic = true;
         board.Flags = 0; // it's just an anchor
         Instance = board.GameObject.AddComponent<DiscJockeyBoard>();

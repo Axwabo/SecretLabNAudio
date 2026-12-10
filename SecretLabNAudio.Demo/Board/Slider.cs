@@ -1,3 +1,7 @@
+using AdminToys;
+using PrimitiveObjectToy = LabApi.Features.Wrappers.PrimitiveObjectToy;
+using TextToy = LabApi.Features.Wrappers.TextToy;
+
 namespace SecretLabNAudio.Demo.Board;
 
 public sealed class Slider : MonoBehaviour
@@ -23,25 +27,25 @@ public sealed class Slider : MonoBehaviour
         float value = 0.5f
     )
     {
-        var track = PrimitiveObjectToy.Create(position, rotation, TrackScale, parent);
-        track.Type = PrimitiveType.Quad;
+        var track = PrimitiveObjectToy.Create(position, rotation, TrackScale, parent)!;
+        track.Type = PrimitiveToyType.Quad;
         track.Color = Color.gray;
         track.IsStatic = true;
 
         var knobPosition = new Vector3(0, Clamp(value), KnobPositionZ);
-        var knob = PrimitiveObjectToy.Create(knobPosition, Quaternion.identity, KnobScale, track.Transform);
-        knob.Type = PrimitiveType.Cube;
+        var knob = PrimitiveObjectToy.Create(knobPosition, Quaternion.identity, KnobScale, track.Transform)!;
+        knob.Type = PrimitiveToyType.Cube;
         knob.Color = InactiveColor;
         knob.MovementSmoothing = 230;
 
         var slider = knob.GameObject.AddComponent<Slider>();
         slider._knobPrimitive = knob;
 
-        var reset = InteractableToy.Create(position + rotation * Vector3.down * 0.25f, rotation, Vector3.one * 0.05f, parent);
+        var reset = InteractableToy.Create(position + rotation * Vector3.down * 0.25f, rotation, Vector3.one * 0.05f, parent)!;
         reset.IsStatic = true;
         reset.OnInteracted += _ => slider.Value = value;
 
-        var label = TextToy.Create(reset.Transform);
+        var label = TextToy.Create(reset.Transform)!;
         label.TextFormat = TextFormat;
         label.Arguments.Add(icon);
         label.Arguments.Add(hint);

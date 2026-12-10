@@ -28,7 +28,7 @@ public static class Outside
     public static void PlaceSpeakers(AudioPlayer controller)
     {
         var positions = Scp079InteractableBase.AllInstances
-            .Where(e => e is Scp079Speaker {Room.Name: RoomName.Outside})
+            .Where(e => e is Scp079Speaker {Room.Zone: FacilityZone.Surface})
             .Select(e => e.Position);
         PersonalizationInstances.Clear();
         PersonalizationInstances.AddRange(controller.GetOrCreateGroup()
@@ -55,7 +55,7 @@ public static class Outside
 
     private static async Awaitable Effects(CancellationToken cancellationToken)
     {
-        var lights = Room.Get(RoomName.Outside).First().AllLightControllers.ToArray();
+        var lights = Room.Get(RoomName.SzExterior).First().AllLightControllers.ToArray();
         var hue = 0f;
         while (!cancellationToken.IsCancellationRequested)
         {

@@ -71,7 +71,7 @@ public static class SpeakerToyPool
     public static SpeakerToy Rent(Transform? parent = null, Vector3 position = default, bool spawn = true)
         => TryGetFromPool(out var existing, parent, position, spawn)
             ? existing
-            : SpeakerToy.Create(position, parent, spawn);
+            : SpeakerToy.Create(position, parent, spawn)!;
 
     /// <include file="../XmlDocs/Pools.xml" path="doc/Speaker/Rent/summary"/>
     /// <param name="id">The controller ID to assign to the toy.</param>
@@ -82,7 +82,7 @@ public static class SpeakerToyPool
     public static SpeakerToy Rent(byte id, Transform? parent = null, Vector3 position = default, bool spawn = true)
     {
         if (!TryGetFromPool(out var toy, parent, position, false))
-            toy = SpeakerToy.Create(position, parent, false);
+            toy = SpeakerToy.Create(position, parent, false)!;
         toy.ControllerId = id;
         if (spawn)
             toy.Spawn();
@@ -99,7 +99,7 @@ public static class SpeakerToyPool
     public static SpeakerToy Rent(byte id, SpeakerSettings settings, Transform? parent = null, Vector3 position = default, bool spawn = true)
     {
         if (!TryGetFromPool(out var toy, parent, position, false))
-            toy = SpeakerToy.Create(position, parent, false);
+            toy = SpeakerToy.Create(position, parent, false)!;
         toy.WithId(id).ApplySettings(settings);
         if (spawn)
             toy.Spawn();

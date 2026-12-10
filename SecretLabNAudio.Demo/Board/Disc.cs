@@ -1,3 +1,7 @@
+using AdminToys;
+using PrimitiveObjectToy = LabApi.Features.Wrappers.PrimitiveObjectToy;
+using TextToy = LabApi.Features.Wrappers.TextToy;
+
 namespace SecretLabNAudio.Demo.Board;
 
 public sealed class Disc : MonoBehaviour
@@ -15,24 +19,24 @@ public sealed class Disc : MonoBehaviour
 
     public static Disc Create(Transform parent)
     {
-        var platter = PrimitiveObjectToy.Create(Vector3.zero, Quaternion.identity, PlatterScale, parent);
-        platter.Type = PrimitiveType.Cylinder;
+        var platter = PrimitiveObjectToy.Create(Vector3.zero, Quaternion.identity, PlatterScale, parent)!;
+        platter.Type = PrimitiveToyType.Cylinder;
         platter.Color = PlatterColor;
         platter.MovementSmoothing = 230;
 
         var disc = platter.GameObject.AddComponent<Disc>();
         var transform = platter.Transform;
 
-        var slipmat = PrimitiveObjectToy.Create(Vector3.zero, Quaternion.identity, SlipmatScale, transform);
-        slipmat.Type = PrimitiveType.Cylinder;
+        var slipmat = PrimitiveObjectToy.Create(Vector3.zero, Quaternion.identity, SlipmatScale, transform)!;
+        slipmat.Type = PrimitiveToyType.Cylinder;
         slipmat.Color = SlipmatColor;
         slipmat.IsStatic = true;
 
-        var label = TextToy.Create(new Vector3(0, 1.1f, 0), TextRotation, Vector3.one * 0.1f, transform);
+        var label = TextToy.Create(new Vector3(0, 1.1f, 0), TextRotation, Vector3.one * 0.1f, transform)!;
         label.TextFormat = "<mark=#00000077><color=#6f6><b>{0}";
         label.Arguments.Add("Use the DJ command");
 
-        var time = TextToy.Create(Vector3.back * 0.25f, TextRotation, Vector3.one * 0.05f, parent);
+        var time = TextToy.Create(Vector3.back * 0.25f, TextRotation, Vector3.one * 0.05f, parent)!;
         time.TextFormat = """
                           <line-height=0><pos=-4em>{0}
                           /

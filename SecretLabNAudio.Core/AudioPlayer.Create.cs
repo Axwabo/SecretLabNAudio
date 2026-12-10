@@ -23,7 +23,7 @@ public partial class AudioPlayer
     /// <returns>A new <see cref="AudioPlayer"/>.</returns>
     public static AudioPlayer Create(byte id, SpeakerSettings settings, Transform? parent = null, Vector3 position = default, bool spawn = true)
     {
-        var o = SpeakerToy.Create(position, Quaternion.identity, parent, false).GameObject;
+        var o = SpeakerToy.Create(position, Quaternion.identity, parent, false)!.GameObject;
         var player = o.AddComponent<AudioPlayer>()
             .WithId(id)
             .ApplySettings(settings);
