@@ -16,7 +16,7 @@
         <Authors>Axwabo</Authors>
         <Company>Axwabo</Company>
         <Version>2.2.0</Version>
-        <PackageVersion>2.2.0-beta.1</PackageVersion>
+        <PackageVersion>2.2.0-beta.2</PackageVersion>
 
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>

@@ -1,4 +1,5 @@
-﻿using LabApi.Loader.Features.Plugins;
+﻿using LabApi.Features;
+using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Plugins.Enums;
 using SecretLabNAudio.Core.FileReading;
 
@@ -34,9 +35,7 @@ public sealed class MediaFoundationPlugin : Plugin
 
     public override string Author => "Axwabo";
 
-    public override Version Version => GetType().Assembly.GetName().Version;
-
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     public override LoadPriority Priority => LoadPriority.Highest;
 

@@ -1,4 +1,5 @@
 using LabApi.Events.CustomHandlers;
+using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 using SecretLabNAudio.Demo.Board;
 
@@ -13,9 +14,7 @@ public sealed class SecretLabNAudioDemo : Plugin
 
     public override string Author => "Axwabo";
 
-    public override Version Version => GetType().Assembly.GetName().Version;
-
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     private readonly EventHandlers _handlers = new();
 
