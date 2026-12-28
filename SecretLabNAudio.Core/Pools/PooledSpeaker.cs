@@ -10,12 +10,12 @@ internal sealed class PooledSpeaker : MonoBehaviour
 
     public SpeakerToy Speaker { get; private set; } = null!;
 
-    private void Awake()
+    public void Init()
     {
         Speaker = this.GetSpeaker("PooledSpeaker must be attached to a SpeakerToy.");
         Instances.Add(this);
     }
 
-    private void OnDestroy() => Instances.Remove(this);
+    private void OnDisable() => Instances.Remove(this);
 
 }

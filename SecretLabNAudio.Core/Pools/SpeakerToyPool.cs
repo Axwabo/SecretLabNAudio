@@ -118,7 +118,7 @@ public static class SpeakerToyPool
         if (o.TryGetComponent(out PooledSpeaker _))
             return;
         o.transform.parent = null;
-        o.AddComponent<PooledSpeaker>();
+        o.AddComponent<PooledSpeaker>().Init();
         NetworkServer.UnSpawn(o);
     }
 
